@@ -2,8 +2,14 @@ import unittest
 
 
 def find_sum_of_even(nums: list[int]) -> int:
-    # TODO: implement this function
-    pass
+    # given a list if numbers nums return sum of
+    # numbers that are even in it and 0 if nothing
+    # is even.
+    total = 0
+    for i in nums:
+        if i % 2 == 0:
+            total = total + i
+    return total
 
 
 class TestFindSumOfEven(unittest.TestCase):
@@ -42,7 +48,9 @@ class TestFindSumOfEven(unittest.TestCase):
         self.assertEqual(find_sum_of_even([0, 1, 2]), 2)
 
     def test_large_numbers(self):
-        self.assertEqual(find_sum_of_even([10**12, 10**12 + 1, -10**12, 2]), 2)
+        self.assertEqual(
+            find_sum_of_even([10**12, 10**12 + 1, -(10**12), 2]), 2
+        )
 
     def test_does_not_mutate_input(self):
         nums = [1, 2, 3, 4]
