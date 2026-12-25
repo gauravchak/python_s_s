@@ -6,9 +6,9 @@ def find_sum_of_even(nums: list[int]) -> int:
     # numbers that are even in it and 0 if nothing
     # is even.
     total = 0
-    for i in nums:
-        if i % 2 == 0:
-            total = total + i
+    for i in range(len(nums)):
+        if nums[i] % 2 == 0:
+            total += nums[i]
     return total
 
 
